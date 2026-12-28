@@ -85,13 +85,12 @@ public class Order {
   }
 
   public List<OrderDomainEvent> cancel() {
-    switch (state) {
-      case APPROVED:
-        this.state = OrderState.CANCEL_PENDING;
-        return emptyList();
-      default:
-        throw new UnsupportedStateTransitionException(state);
+    if (!state.equals(OrderState.APPROVED)) {
+      throw new UnsupportedStateTransitionException(state);
     }
+
+    this.state = OrderState.CANCEL_PENDING;
+    return emptyList();
   }
 
   public List<OrderDomainEvent> undoPendingCancel() {
